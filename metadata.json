@@ -1,0 +1,8 @@
+{
+  "name": "REA - Reverse Engineer Anything",
+  "description": "One MCP and CLI for reverse engineering across binaries, applications, and runtime behavior.",
+  "requestPermissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
