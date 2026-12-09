@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { GoogleGenAI } from '@google/genai';
 import {
   TOOLS_CATALOG,
   filterTools,
@@ -69,6 +70,25 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (url.pathname === '/api/ai-analyze' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (!apiKey) {
+        sendJson(res, 400, { ok: false, error: 'GEMINI_API_KEY is not configured in server environment variables.' });
+        return;
+      }
+      const ai = new GoogleGenAI({ apiKey });
+      const prompt = `You are a CIA elite reverse-engineering intelligence agent analyzing classified binary pseudocode. Analyze this code and give 3 bullet points of security vulnerabilities, hidden entrypoints, and cryptographic keys:\n\n${body.code || 'No code provided'}`;
+      
+      const response = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: prompt
+      });
+
+      sendJson(res, 200, { ok: true, analysis: response.text() });
+      return;
+    }
+
     if (url.pathname === '/api/bridge' && req.method === 'GET') {
       const requested = url.searchParams.get('path') || '';
       const safeFile = resolveSafeBridgePath(__dirname, requested);
@@ -114,5 +134,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`REA Black Box Command Center running at http://${HOST}:${PORT}/`);
+  console.log(`REA CIA Black Box Command Center running at http://${HOST}:${PORT}/`);
 });

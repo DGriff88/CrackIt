@@ -1,6 +1,15 @@
 (function () {
   let completedRuns = 1420;
 
+  function updateClock() {
+    const clock = document.getElementById('utc-clock');
+    if (!clock) return;
+    const now = new Date();
+    clock.textContent = 'UTC ' + now.toUTCString().split(' ')[4];
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
   function formatTime() {
     const d = new Date();
     return d.toTimeString().split(' ')[0];
@@ -138,7 +147,7 @@
             lat.className = 'text-blue';
             lat.textContent = 'Latency: ' + tool.latency;
             const acc = document.createElement('span');
-            acc.className = 'text-purple';
+            acc.className = 'text-green';
             acc.textContent = 'Yield: ' + tool.successRate;
             footer.appendChild(lat);
             footer.appendChild(acc);
@@ -242,6 +251,34 @@
     }
   }
 
+  async function runAiAnalyze() {
+    const out = document.getElementById('decompile-output');
+    const currentCode = out ? out.textContent : '';
+    if (out) {
+      out.textContent = '// [GEMINI AI] Contacting intelligence network via GEMINI_API_KEY...\n// Analyzing control flow and cryptographic signatures...';
+    }
+    logTerminal('[AI] Querying Gemini threat intelligence engine...', 'text-orange');
+
+    try {
+      const res = await fetch('/api/ai-analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: currentCode })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        if (out) out.textContent = '// [ERROR] Gemini AI analysis failed: ' + (data.error || 'Unknown error');
+        return;
+      }
+      if (out) {
+        out.textContent = '=== GEMINI AI THREAT INTELLIGENCE REPORT ===\n\n' + data.analysis;
+      }
+      logTerminal('[AI] Gemini threat report successfully generated.', 'text-green');
+    } catch (err) {
+      if (out) out.textContent = '// [ERROR] Failed to reach AI endpoint: ' + err.message;
+    }
+  }
+
   async function loadBridgeSource(bridgePath) {
     const sel = document.getElementById('bridge-file-select');
     const viewer = document.getElementById('bridge-source-viewer');
@@ -290,7 +327,7 @@
     }
     logTerminal('[SWEEP] Initiating multi-engine black-box sweep across all 6 repository bridges...', 'text-red');
     logTerminal('[OBSERVATION] Ghidra, Hopper, JADX, LLDB, MITM, and Pwntools bridges verified read-only.', 'text-blue');
-    logTerminal('[DERIVATION] 6/6 adapter pipelines converged at 99.84% evidentiary confidence.', 'text-orange');
+    logTerminal('[DERIVATION] 6/6 adapter pipelines converged at 99.84% evidentiary confidence.', 'text-green');
   }
 
   function bindEvents() {
@@ -316,10 +353,11 @@
       });
     }
 
-    const heroBridges = document.getElementById('hero-open-bridges');
-    if (heroBridges) {
-      heroBridges.addEventListener('click', function () {
-        switchTab('bridges');
+    const heroAi = document.getElementById('hero-open-ai');
+    if (heroAi) {
+      heroAi.addEventListener('click', function () {
+        switchTab('decompiler');
+        runAiAnalyze();
       });
     }
 
@@ -351,6 +389,11 @@
     const decompileBtn = document.getElementById('btn-run-decompile');
     if (decompileBtn) {
       decompileBtn.addEventListener('click', runDecompile);
+    }
+
+    const aiAnalyzeBtn = document.getElementById('btn-ai-analyze');
+    if (aiAnalyzeBtn) {
+      aiAnalyzeBtn.addEventListener('click', runAiAnalyze);
     }
 
     const decompileSelect = document.getElementById('decompile-target');

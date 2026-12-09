@@ -1,16 +1,18 @@
 :root {
-  --bg-void: #040406;
-  --bg-sidebar: #08080c;
-  --bg-card: #0c0c12;
-  --bg-card-alt: #101018;
-  --bg-input: #050508;
-  --border-dim: #1c1c2a;
-  --border-hot: rgba(255, 77, 28, 0.45);
-  --red: #ff3333;
+  --bg-void: #020204;
+  --bg-sidebar: #050508;
+  --bg-card: #09090f;
+  --bg-card-alt: #0e0e16;
+  --bg-input: #040407;
+  --border-dim: #181828;
+  --border-hot: rgba(255, 26, 26, 0.55);
+  --red: #ff1a1a;
   --orange: #ff6a00;
-  --purple: #a855f7;
+  --amber: #f59e0b;
+  --green: #00ff66;
+  --purple: #9333ea;
   --blue: #3b82f6;
-  --white: #f8fafc;
+  --white: #f1f5f9;
   --text-muted: #94a3b8;
   --text-dim: #64748b;
   --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -30,6 +32,7 @@ body {
   min-height: 100vh;
   display: flex;
   overflow-x: hidden;
+  background-image: radial-gradient(circle at 50% 0%, rgba(255, 26, 26, 0.05), transparent 60%);
 }
 
 .app-shell {
@@ -38,9 +41,39 @@ body {
   min-height: 100vh;
 }
 
-/* Sidebar (Intellectia Black-Box Reference Layout) */
+/* Classified Top-Secret Header Banner */
+.classified-banner {
+  background: linear-gradient(90deg, #1f0505, #110714, #050d1a);
+  border-bottom: 2px dashed rgba(255, 26, 26, 0.4);
+  padding: 6px 20px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #fca5a5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.classified-stamp {
+  border: 1px solid var(--red);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--red);
+  font-weight: 800;
+  background: rgba(255, 26, 26, 0.12);
+  animation: pulse-stamp 2s infinite;
+}
+
+@keyframes pulse-stamp {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Sidebar (CIA Command Suite Layout) */
 .sidebar {
-  width: 256px;
+  width: 270px;
   background: var(--bg-sidebar);
   border-right: 1px solid var(--border-dim);
   display: flex;
@@ -61,8 +94,8 @@ body {
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 8px;
   background: linear-gradient(135deg, var(--red), var(--orange), var(--purple));
   display: flex;
@@ -73,14 +106,15 @@ body {
   font-size: 13px;
   letter-spacing: 0.06em;
   color: #fff;
-  box-shadow: 0 0 18px rgba(255, 51, 51, 0.35);
+  box-shadow: 0 0 20px rgba(255, 26, 26, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .brand-title {
   font-family: var(--font-mono);
   font-weight: 800;
-  font-size: 15px;
-  letter-spacing: 0.04em;
+  font-size: 14px;
+  letter-spacing: 0.06em;
   color: var(--white);
 }
 
@@ -88,7 +122,7 @@ body {
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--orange);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .sidebar-cta-wrap {
@@ -97,8 +131,8 @@ body {
 
 .new-scan-btn {
   width: 100%;
-  padding: 10px 14px;
-  background: transparent;
+  padding: 11px 14px;
+  background: rgba(255, 26, 26, 0.08);
   border: 1px solid var(--border-hot);
   border-radius: 10px;
   color: var(--white);
@@ -109,12 +143,13 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  transition: background 0.15s, border-color 0.15s;
+  transition: all 0.15s;
 }
 
 .new-scan-btn:hover {
-  background: rgba(255, 51, 51, 0.12);
-  border-color: var(--orange);
+  background: rgba(255, 26, 26, 0.22);
+  border-color: var(--red);
+  box-shadow: 0 0 15px rgba(255, 26, 26, 0.3);
 }
 
 .nav-list {
@@ -123,13 +158,14 @@ body {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  overflow-y: auto;
 }
 
 .nav-section-label {
   font-family: var(--font-mono);
   font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: var(--text-dim);
   padding: 6px 10px 4px;
 }
@@ -159,9 +195,9 @@ body {
 
 .nav-btn.active {
   color: var(--white);
-  background: linear-gradient(90deg, rgba(255, 51, 51, 0.18), rgba(255, 106, 0, 0.06));
-  border-color: rgba(255, 77, 28, 0.4);
-  box-shadow: inset 3px 0 0 var(--orange);
+  background: linear-gradient(90deg, rgba(255, 26, 26, 0.22), rgba(255, 106, 0, 0.08));
+  border-color: rgba(255, 26, 26, 0.5);
+  box-shadow: inset 3px 0 0 var(--red);
 }
 
 .nav-tag {
@@ -169,9 +205,9 @@ body {
   font-size: 10px;
   padding: 2px 6px;
   border-radius: 4px;
-  background: rgba(168, 85, 247, 0.18);
-  color: #d8b4fe;
-  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: rgba(0, 255, 102, 0.15);
+  color: #86efac;
+  border: 1px solid rgba(0, 255, 102, 0.35);
 }
 
 .sidebar-footer {
@@ -196,8 +232,8 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 10px var(--red);
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
 }
 
 .footer-policy {
@@ -208,11 +244,11 @@ body {
 
 .footer-sub {
   font-size: 10px;
-  color: var(--blue);
+  color: var(--orange);
   margin-top: 3px;
 }
 
-/* Main Workspace */
+/* Workspace */
 .workspace {
   flex: 1;
   min-width: 0;
@@ -224,7 +260,7 @@ body {
   height: 64px;
   padding: 0 28px;
   border-bottom: 1px solid var(--border-dim);
-  background: rgba(8, 8, 12, 0.88);
+  background: rgba(5, 5, 8, 0.9);
   backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
@@ -255,7 +291,7 @@ body {
 }
 
 .search-input:focus {
-  border-color: var(--orange);
+  border-color: var(--red);
 }
 
 .topbar-actions {
@@ -267,24 +303,24 @@ body {
 .bridge-indicator {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--orange);
-  background: rgba(255, 106, 0, 0.1);
-  border: 1px solid rgba(255, 106, 0, 0.3);
-  padding: 6px 10px;
+  color: var(--green);
+  background: rgba(0, 255, 102, 0.1);
+  border: 1px solid rgba(0, 255, 102, 0.3);
+  padding: 6px 12px;
   border-radius: 6px;
 }
 
 .primary-btn {
   padding: 9px 16px;
   border-radius: 9px;
-  border: 1px solid rgba(255, 106, 0, 0.5);
+  border: 1px solid rgba(255, 26, 26, 0.6);
   background: linear-gradient(135deg, var(--red), var(--orange));
   color: #fff;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(255, 51, 51, 0.28);
+  box-shadow: 0 4px 18px rgba(255, 26, 26, 0.35);
   transition: transform 0.1s, opacity 0.15s;
 }
 
@@ -306,13 +342,13 @@ body {
 }
 
 .secondary-btn:hover {
-  border-color: var(--purple);
-  background: rgba(168, 85, 247, 0.12);
+  border-color: var(--orange);
+  background: rgba(255, 106, 0, 0.12);
 }
 
 .content-area {
   padding: 28px;
-  max-width: 1360px;
+  max-width: 1400px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -323,12 +359,54 @@ body {
   display: none !important;
 }
 
-/* Hero Radar Banner (Intellectia Signal Banner Style) */
+/* How-To-Use Briefing Banner */
+.briefing-card {
+  background: linear-gradient(135deg, rgba(20, 7, 7, 0.9), rgba(10, 10, 16, 0.9));
+  border: 1px solid rgba(255, 26, 26, 0.35);
+  border-radius: 14px;
+  padding: 20px 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.briefing-title {
+  color: var(--orange);
+  font-weight: 800;
+  font-size: 13px;
+  margin-bottom: 8px;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.briefing-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.briefing-step {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-dim);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.briefing-step-num {
+  color: var(--red);
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+/* Hero Radar Banner */
 .hero-banner {
-  background: radial-gradient(circle at 85% 30%, rgba(255, 77, 28, 0.16), transparent 45%),
-              radial-gradient(circle at 65% 80%, rgba(168, 85, 247, 0.14), transparent 45%),
-              linear-gradient(135deg, #0b0b12 0%, #14090c 55%, #0a0b14 100%);
-  border: 1px solid rgba(255, 77, 28, 0.32);
+  background: radial-gradient(circle at 85% 30%, rgba(255, 26, 26, 0.18), transparent 45%),
+              radial-gradient(circle at 65% 80%, rgba(147, 51, 234, 0.15), transparent 45%),
+              linear-gradient(135deg, #090912 0%, #15080a 55%, #080914 100%);
+  border: 1px solid rgba(255, 26, 26, 0.4);
   border-radius: 16px;
   padding: 28px 32px;
   display: grid;
@@ -369,7 +447,7 @@ body {
 }
 
 .radar-graph {
-  background: rgba(4, 4, 8, 0.72);
+  background: rgba(4, 4, 8, 0.8);
   border: 1px solid var(--border-dim);
   border-radius: 12px;
   padding: 16px;
@@ -395,8 +473,8 @@ body {
   background: linear-gradient(180deg, var(--purple), #581c87);
 }
 
-.bar.alt-blue {
-  background: linear-gradient(180deg, var(--blue), #1e3a8a);
+.bar.alt-green {
+  background: linear-gradient(180deg, var(--green), #065f46);
 }
 
 .radar-caption {
@@ -449,7 +527,7 @@ body {
 .text-orange { color: var(--orange); }
 .text-red { color: var(--red); }
 .text-purple { color: var(--purple); }
-.text-blue { color: var(--blue); }
+.text-green { color: var(--green); }
 
 .stat-sub {
   font-size: 11px;
@@ -457,7 +535,7 @@ body {
   margin-top: 6px;
 }
 
-/* Two-Column Command Grid */
+/* Command Grid */
 .command-grid {
   display: grid;
   grid-template-columns: 1.65fr 1fr;
@@ -544,9 +622,9 @@ body {
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 5px;
-  background: rgba(59, 130, 246, 0.14);
-  color: #93c5fd;
-  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: rgba(0, 255, 102, 0.12);
+  color: #86efac;
+  border: 1px solid rgba(0, 255, 102, 0.35);
 }
 
 /* Forms & Inputs */
@@ -584,12 +662,12 @@ body {
 }
 
 .text-input:focus, .select-input:focus {
-  border-color: var(--orange);
+  border-color: var(--red);
 }
 
 .error-banner {
-  background: rgba(255, 51, 51, 0.14);
-  border: 1px solid rgba(255, 51, 51, 0.45);
+  background: rgba(255, 26, 26, 0.14);
+  border: 1px solid rgba(255, 26, 26, 0.45);
   color: #fca5a5;
   padding: 10px 12px;
   border-radius: 8px;
@@ -675,6 +753,7 @@ body {
   .nav-btn {
     width: auto;
   }
+  .briefing-steps,
   .hero-banner,
   .stats-grid,
   .command-grid,

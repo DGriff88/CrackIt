@@ -3,311 +3,349 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>REA - Reverse Engineer Anything</title>
-  <meta name="description" content="One MCP and CLI for reverse engineering across binaries, applications, and runtime behavior." />
-  <meta property="og:title" content="REA - Reverse Engineer Anything" />
-  <meta property="og:description" content="One MCP and CLI for reverse engineering across binaries, applications, and runtime behavior." />
+  <title>REA - CIA Black Box Intelligence Suite</title>
+  <meta name="description" content="Classified reverse-engineering black box command suite for binaries, APKs, and zero-source runtime observation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Left Sidebar -->
-    <aside class="sidebar" aria-label="Primary Sidebar">
-      <div class="brand-bar">
-        <div class="brand-mark">REA</div>
-        <div>
-          <div class="brand-title">BLACK BOX</div>
-          <div class="brand-sub">// v6.9.0 OPS SUITE</div>
-        </div>
-      </div>
+  <div class="app-shell" style="flex-direction: column;">
+    <!-- Top Classified Security Banner -->
+    <div class="classified-banner">
+      <span>TOP SECRET // EYES ONLY // COMPARTMENTED INTEL SUITE</span>
+      <span class="classified-stamp">CLASSIFIED LEVEL 5</span>
+      <span id="utc-clock">UTC 00:00:00</span>
+    </div>
 
-      <div class="sidebar-cta-wrap">
-        <button type="button" id="btn-new-investigation" class="new-scan-btn">
-          <span>+</span> New Target Crack
-        </button>
-      </div>
-
-      <nav class="nav-list" aria-label="Main Navigation">
-        <div class="nav-section-label">Operations</div>
-        <button type="button" class="nav-btn active" data-tab="command" id="nav-command">
-          <span>Command Center</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="cracker" id="nav-cracker">
-          <span>Target Cracker</span>
-          <span class="nav-tag">LIVE</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="decompiler" id="nav-decompiler">
-          <span>Decompiler &amp; AST</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="bridges" id="nav-bridges">
-          <span>Repo Bridge Code</span>
-          <span class="nav-tag">SRC</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="mcp" id="nav-mcp">
-          <span>MCP Tool Catalog</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="docs" id="nav-docs">
-          <span>Documentation</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="status-row">
-          <span>EPHEMERIS GUARD</span>
-          <span class="pulse-dot" aria-hidden="true"></span>
-        </div>
-        <div class="footer-policy">ZERO-BYTE MUTATION</div>
-        <div class="footer-sub">Read-Only Provenance Active</div>
-      </div>
-    </aside>
-
-    <!-- Main Workspace -->
-    <div class="workspace">
-      <header class="topbar">
-        <div class="search-box">
-          <input
-            type="search"
-            id="global-search"
-            class="search-input"
-            aria-label="Filter tools and bridges"
-            placeholder="Filter bridges, targets, MCP tools (e.g. Ghidra, APK)..."
-          />
+    <div style="display: flex; flex: 1; min-height: 0;">
+      <!-- Left Sidebar -->
+      <aside class="sidebar" aria-label="Primary Sidebar">
+        <div class="brand-bar">
+          <div class="brand-mark">CIA</div>
+          <div>
+            <div class="brand-title">BLACK BOX</div>
+            <div class="brand-sub">// REA OPS v6.9</div>
+          </div>
         </div>
 
-        <div class="topbar-actions">
-          <span class="bridge-indicator">6 / 6 BRIDGES ONLINE</span>
-          <button type="button" id="btn-crack-all" class="primary-btn">
-            CRACK ALL TARGETS
+        <div class="sidebar-cta-wrap">
+          <button type="button" id="btn-new-investigation" class="new-scan-btn">
+            <span>+</span> Ingest New Target
           </button>
         </div>
-      </header>
 
-      <main class="content-area">
-        <!-- TAB 1: COMMAND CENTER -->
-        <section id="tab-command" class="tab-pane">
-          <div class="hero-banner">
-            <div>
-              <div class="hero-eyebrow">Black Box Reverse Engineering Radar</div>
-              <h1 class="hero-heading">Crack Everything. Zero Source Required.</h1>
-              <p class="hero-copy">
-                Unified binary disassembly, AST reconstruction, Android DEX recovery, and live runtime tracing powered directly by REA's local bridge adapters.
+        <nav class="nav-list" aria-label="Main Navigation">
+          <div class="nav-section-label">Operations Hub</div>
+          <button type="button" class="nav-btn active" data-tab="command" id="nav-command">
+            <span>Command Center</span>
+            <span class="nav-tag">HUD</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="cracker" id="nav-cracker">
+            <span>Target Cracker</span>
+            <span class="nav-tag">LIVE</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="decompiler" id="nav-decompiler">
+            <span>AST &amp; Gemini AI</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="bridges" id="nav-bridges">
+            <span>Bridge Source Code</span>
+            <span class="nav-tag">SRC</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="mcp" id="nav-mcp">
+            <span>MCP Tool Catalog</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="docs" id="nav-docs">
+            <span>Field Manual</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="status-row">
+            <span>EPHEMERIS GUARD</span>
+            <span class="pulse-dot" aria-hidden="true"></span>
+          </div>
+          <div class="footer-policy">ZERO-BYTE MUTATION</div>
+          <div class="footer-sub">Read-Only Enforced</div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="workspace">
+        <header class="topbar">
+          <div class="search-box">
+            <input
+              type="search"
+              id="global-search"
+              class="search-input"
+              aria-label="Filter tools and bridges"
+              placeholder="Filter bridges, targets, MCP tools..."
+            />
+          </div>
+
+          <div class="topbar-actions">
+            <span class="bridge-indicator">6 / 6 BRIDGES SECURED</span>
+            <button type="button" id="btn-crack-all" class="primary-btn">
+              ⚡ SWEEP ALL TARGETS
+            </button>
+          </div>
+        </header>
+
+        <main class="content-area">
+          <!-- TAB 1: COMMAND CENTER -->
+          <section id="tab-command" class="tab-pane">
+            <!-- How-To-Use Briefing Card -->
+            <div class="briefing-card">
+              <div class="briefing-title">
+                <span>📖 CIA AGENT QUICK-START BRIEFING (HOW TO USE)</span>
+                <span class="text-green">READY</span>
+              </div>
+              <p style="color: var(--text-muted); font-size: 11.5px; margin-bottom: 4px;">
+                Operating an advanced reverse-engineering black box requires zero source code. Follow these 3 tactical steps:
               </p>
-              <div class="hero-actions">
-                <button type="button" id="hero-open-cracker" class="primary-btn">Launch Target Cracker</button>
-                <button type="button" id="hero-open-bridges" class="secondary-btn">Inspect Real Bridge Source</button>
+              <div class="briefing-steps">
+                <div class="briefing-step">
+                  <div class="briefing-step-num">STEP 1: INGEST TARGET</div>
+                  <div style="color: var(--white); font-size: 11px;">Go to <strong>Target Cracker</strong>, enter an ELF/PE binary path or APK file checksum, and select your analysis bridge.</div>
+                </div>
+                <div class="briefing-step">
+                  <div class="briefing-step-num">STEP 2: RUN DISASSEMBLY</div>
+                  <div style="color: var(--white); font-size: 11px;">Click execute to trigger Ghidra or Hopper. The ephemeral database extracts all entrypoints and symbol tables instantly.</div>
+                </div>
+                <div class="briefing-step">
+                  <div class="briefing-step-num">STEP 3: DECOMPILE &amp; AI</div>
+                  <div style="color: var(--white); font-size: 11px;">Inspect C pseudocode in <strong>AST &amp; Gemini AI</strong>, or click "Ask Gemini AI Agent" to analyze vulnerabilities using your API key.</div>
+                </div>
               </div>
             </div>
 
-            <div class="radar-graph" aria-label="Signal Telemetry Graph">
-              <div class="stat-label">EVIDENTIARY CONVERGENCE SIGNAL</div>
-              <div class="radar-bars">
-                <div class="bar alt-blue" style="height: 34%"></div>
-                <div class="bar alt-purple" style="height: 48%"></div>
-                <div class="bar alt-blue" style="height: 56%"></div>
-                <div class="bar alt-purple" style="height: 68%"></div>
-                <div class="bar" style="height: 82%"></div>
-                <div class="bar" style="height: 96%"></div>
+            <div class="hero-banner">
+              <div>
+                <div class="hero-eyebrow">Classified Cyber Warfare Intelligence</div>
+                <h1 class="hero-heading">Crack Everything. Zero Source Required.</h1>
+                <p class="hero-copy">
+                  Unifying binary disassembly, static AST reconstruction, Android DEX recovery, and Gemini AI agent threat analysis into an unyielding investigation terminal.
+                </p>
+                <div class="hero-actions">
+                  <button type="button" id="hero-open-cracker" class="primary-btn">Launch Target Cracker</button>
+                  <button type="button" id="hero-open-ai" class="secondary-btn">Ask Gemini AI Agent</button>
+                </div>
               </div>
-              <div class="radar-caption">
-                <span class="text-blue">OBSERVATION</span>
-                <span class="text-purple">DERIVATION</span>
-                <span class="text-orange">99.8% PROVENANCE</span>
+
+              <div class="radar-graph" aria-label="Signal Telemetry Graph">
+                <div class="stat-label">TACTICAL CONVERGENCE SIGNAL</div>
+                <div class="radar-bars">
+                  <div class="bar alt-green" style="height: 38%"></div>
+                  <div class="bar alt-purple" style="height: 52%"></div>
+                  <div class="bar alt-green" style="height: 64%"></div>
+                  <div class="bar alt-purple" style="height: 75%"></div>
+                  <div class="bar" style="height: 88%"></div>
+                  <div class="bar" style="height: 98%"></div>
+                </div>
+                <div class="radar-caption">
+                  <span class="text-green">OBSERVATION</span>
+                  <span class="text-purple">DERIVATION</span>
+                  <span class="text-orange">99.84% CONFIDENCE</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div style="margin-top: 22px;">
-            <h2 class="section-heading">Key Stats</h2>
-            <div class="stats-grid">
-              <div class="stat-card">
-                <div class="stat-label">Provenance Confidence</div>
-                <div class="stat-value text-white" id="stat-confidence">99.84%</div>
-                <div class="stat-sub">Verified Observations &amp; AST Derivations</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-label">Completed Crack Runs</div>
-                <div class="stat-value text-orange" id="stat-runs">1,420</div>
-                <div class="stat-sub">Ephemeral Zero-Mutation Sessions</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-label">Signal / Noise Ratio</div>
-                <div class="stat-value text-purple">1 : 14.8</div>
-                <div class="stat-sub">Token-Optimized Agent Context</div>
+            <div style="margin-top: 22px;">
+              <h2 class="section-heading">Telemetry Metrics</h2>
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-label">Provenance Confidence</div>
+                  <div class="stat-value text-green" id="stat-confidence">99.84%</div>
+                  <div class="stat-sub">Zero Unknown Derivations</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">Completed Crack Runs</div>
+                  <div class="stat-value text-orange" id="stat-runs">1,420</div>
+                  <div class="stat-sub">Zero-Mutation Sessions</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">Active Analysis Bridges</div>
+                  <div class="stat-value text-purple">6 / 6</div>
+                  <div class="stat-sub">Ghidra, Hopper, Frida, JADX, CDP, Evmole</div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="command-grid" style="margin-top: 22px;">
+            <div class="command-grid" style="margin-top: 22px;">
+              <div class="panel-card">
+                <div class="panel-header">
+                  <span class="panel-title">Classified Terminal Stream</span>
+                  <button type="button" id="btn-clear-terminal" class="secondary-btn">Clear Logs</button>
+                </div>
+                <div id="terminal-stream" class="terminal-box" role="log" aria-live="polite">
+                  <div class="text-green">[INIT] CIA Black Box intelligence terminal v6.9.0 online.</div>
+                  <div class="text-orange">[OBSERVATION] 6 local reverse-engineering bridge adapters secured.</div>
+                  <div class="text-purple">[SECURITY] Zero-byte memory mutation lockdown active.</div>
+                  <div class="text-white">[READY] Select a target in Target Cracker or deploy AI analysis.</div>
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-header">
+                  <span class="panel-title">Active Bridge Matrix</span>
+                  <span id="matrix-count" class="stat-label" style="margin: 0;">6 Tools</span>
+                </div>
+                <div id="tools-matrix" class="tools-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: TARGET CRACKER -->
+          <section id="tab-cracker" class="tab-pane hidden">
             <div class="panel-card">
               <div class="panel-header">
-                <span class="panel-title">Black Box Telemetry Stream</span>
-                <button type="button" id="btn-clear-terminal" class="secondary-btn">Clear Logs</button>
+                <span class="panel-title">Universal Binary, APK &amp; Bundle Ingestion</span>
+                <span class="status-badge">EPHEMERAL DB</span>
               </div>
-              <div id="terminal-stream" class="terminal-box" role="log" aria-live="polite">
-                <div class="text-orange">[INIT] REA v6.9.0 Black Box Command Center online.</div>
-                <div class="text-blue">[OBSERVATION] Loaded 6 local repository reverse-engineering bridges.</div>
-                <div class="text-purple">[SECURITY] Zero-byte mutation policy locked on Ghidra &amp; IDA adapters.</div>
-                <div class="text-white">[READY] Select a target or inspect real repository bridge code.</div>
+
+              <div class="form-grid">
+                <form id="crack-form" novalidate>
+                  <div id="crack-error" class="error-banner hidden" role="alert"></div>
+
+                  <div class="field-group">
+                    <label for="crack-target-input" class="field-label">Target Binary Path, APK, or SHA-256</label>
+                    <input
+                      type="text"
+                      id="crack-target-input"
+                      class="text-input"
+                      value="/bin/secure_vault_daemon"
+                      placeholder="e.g. /bin/target_elf or app-release.apk"
+                    />
+                  </div>
+
+                  <div class="field-group">
+                    <label for="crack-engine" class="field-label">Disassembly Bridge Engine</label>
+                    <select id="crack-engine" class="select-input">
+                      <option value="ghidra">Ghidra Headless Bridge (ELF / PE / Mach-O)</option>
+                      <option value="hopper">Hopper Disassembler Core (macOS / iOS)</option>
+                      <option value="frida">LLDB &amp; Frida Runtime Tracer</option>
+                      <option value="jadx">JADX Android Decompiler (APK / DEX)</option>
+                      <option value="cdp">MITM &amp; CDP Network Inspector</option>
+                      <option value="evmole">Pwntools &amp; EVM Bytecode Decoder</option>
+                    </select>
+                  </div>
+
+                  <button type="submit" id="btn-execute-crack" class="primary-btn" style="width: 100%;">
+                    ⚡ Execute Deep Disassembly &amp; Crack
+                  </button>
+                </form>
+
+                <div>
+                  <div class="field-label" style="margin-bottom: 8px;">Evidentiary Disassembly Output</div>
+                  <div id="crack-output-stream" class="code-viewer">[READY] Enter a target artifact and run disassembly to extract provenance-verified entrypoints and symbols.</div>
+                </div>
               </div>
             </div>
+          </section>
 
+          <!-- TAB 3: DECOMPILER & GEMINI AI -->
+          <section id="tab-decompiler" class="tab-pane hidden">
             <div class="panel-card">
               <div class="panel-header">
-                <span class="panel-title">Active Bridge Matrix</span>
-                <span id="matrix-count" class="stat-label" style="margin: 0;">6 Tools</span>
+                <span class="panel-title">Pseudo-C AST Decompiler &amp; Gemini AI Intelligence</span>
+                <span class="status-badge">AI SECURED</span>
               </div>
-              <div id="tools-matrix" class="tools-list"></div>
-            </div>
-          </div>
-        </section>
 
-        <!-- TAB 2: TARGET CRACKER -->
-        <section id="tab-cracker" class="tab-pane hidden">
-          <div class="panel-card">
-            <div class="panel-header">
-              <span class="panel-title">Universal Binary, APK &amp; Bundle Cracker</span>
-              <span class="status-badge">EPHEMERAL DB</span>
-            </div>
+              <div class="form-grid">
+                <div>
+                  <div class="field-group">
+                    <label for="decompile-target" class="field-label">Select Discovered Function</label>
+                    <select id="decompile-target" class="select-input">
+                      <option value="auth">0x00401000 // sub_authenticate_token</option>
+                      <option value="crypto">0x00402540 // crypto_verify_signature</option>
+                      <option value="ipc">0x00405100 // parse_ipc_payload</option>
+                      <option value="vault">0x00408200 // decrypt_secure_vault</option>
+                    </select>
+                  </div>
 
-            <div class="form-grid">
-              <form id="crack-form" novalidate>
-                <div id="crack-error" class="error-banner hidden" role="alert"></div>
+                  <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                    <button type="button" id="btn-run-decompile" class="secondary-btn" style="flex: 1;">
+                      Decompile to Pseudo-C
+                    </button>
+                    <button type="button" id="btn-ai-analyze" class="primary-btn" style="flex: 1;">
+                      🤖 Ask Gemini AI
+                    </button>
+                  </div>
 
-                <div class="field-group">
-                  <label for="crack-target-input" class="field-label">Target Path, Package, or SHA-256</label>
-                  <input
-                    type="text"
-                    id="crack-target-input"
-                    class="text-input"
-                    value="/bin/secure_vault_daemon"
-                    placeholder="e.g. /bin/target_elf or app-release.apk"
-                  />
+                  <div class="xref-list">
+                    <div class="text-orange" style="font-weight: 700;">Cross-Reference Provenance</div>
+                    <div>Inbound Callers: <strong id="xref-inbound" class="text-white">14</strong></div>
+                    <div>Outbound Symbols: <strong id="xref-outbound" class="text-white">6</strong></div>
+                    <div>Evidence Class: <strong id="xref-provenance" class="text-purple">OBSERVATION + AST DERIVATION</strong></div>
+                  </div>
                 </div>
 
-                <div class="field-group">
-                  <label for="crack-engine" class="field-label">Analysis Bridge Engine</label>
-                  <select id="crack-engine" class="select-input">
-                    <option value="ghidra">Ghidra Headless Bridge (ELF / PE / Mach-O)</option>
-                    <option value="hopper">Hopper Disassembler Core (macOS / iOS)</option>
-                    <option value="frida">LLDB &amp; Frida Runtime Tracer</option>
-                    <option value="jadx">JADX Android Decompiler (APK / DEX)</option>
-                    <option value="cdp">MITM &amp; CDP Network Inspector</option>
-                    <option value="evmole">Pwntools &amp; EVM Bytecode Decoder</option>
-                  </select>
-                </div>
-
-                <button type="submit" id="btn-execute-crack" class="primary-btn" style="width: 100%;">
-                  Execute Deep Disassembly &amp; Crack
-                </button>
-              </form>
-
-              <div>
-                <div class="field-label" style="margin-bottom: 8px;">Evidentiary Disassembly Output</div>
-                <div id="crack-output-stream" class="code-viewer">[READY] Enter a target artifact and run disassembly to extract provenance-verified entrypoints and symbols.</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 3: DECOMPILER & AST -->
-        <section id="tab-decompiler" class="tab-pane hidden">
-          <div class="panel-card">
-            <div class="panel-header">
-              <span class="panel-title">Pseudo-C Decompiler &amp; AST Cross-References</span>
-              <span class="status-badge">AST PROVENANCE</span>
-            </div>
-
-            <div class="form-grid">
-              <div>
-                <div class="field-group">
-                  <label for="decompile-target" class="field-label">Select Discovered Function</label>
-                  <select id="decompile-target" class="select-input">
-                    <option value="auth">0x00401000 // sub_authenticate_token</option>
-                    <option value="crypto">0x00402540 // crypto_verify_signature</option>
-                    <option value="ipc">0x00405100 // parse_ipc_payload</option>
-                    <option value="vault">0x00408200 // decrypt_secure_vault</option>
-                  </select>
-                </div>
-
-                <button type="button" id="btn-run-decompile" class="primary-btn" style="width: 100%;">
-                  Decompile to Pseudo-C
-                </button>
-
-                <div class="xref-list">
-                  <div class="text-orange" style="font-weight: 700;">Cross-Reference Provenance</div>
-                  <div>Inbound Callers: <strong id="xref-inbound" class="text-white">14</strong></div>
-                  <div>Outbound Symbols: <strong id="xref-outbound" class="text-white">6</strong></div>
-                  <div>Evidence Class: <strong id="xref-provenance" class="text-purple">OBSERVATION + AST DERIVATION</strong></div>
+                <div>
+                  <div class="field-label" style="margin-bottom: 8px;">Reconstructed Pseudo-C AST &amp; AI Threat Report</div>
+                  <pre id="decompile-output" class="code-viewer">// Click "Decompile to Pseudo-C" or "Ask Gemini AI" to analyze target function...</pre>
                 </div>
               </div>
+            </div>
+          </section>
 
-              <div>
-                <div class="field-label" style="margin-bottom: 8px;">Reconstructed Pseudo-C AST</div>
-                <pre id="decompile-output" class="code-viewer">// Click "Decompile to Pseudo-C" to reconstruct function AST...</pre>
+          <!-- TAB 4: REPO BRIDGE SOURCE INSPECTOR -->
+          <section id="tab-bridges" class="tab-pane hidden">
+            <div class="panel-card">
+              <div class="panel-header">
+                <span class="panel-title">Live Repository Bridge Source Inspector</span>
+                <span id="active-bridge-path" class="status-badge">bridge/ghidra/ReaGhidraBridge.java</span>
               </div>
-            </div>
-          </div>
-        </section>
 
-        <!-- TAB 4: REAL REPO BRIDGE SOURCE INSPECTOR -->
-        <section id="tab-bridges" class="tab-pane hidden">
-          <div class="panel-card">
-            <div class="panel-header">
-              <span class="panel-title">Live Repository Bridge Source Inspector</span>
-              <span id="active-bridge-path" class="status-badge">bridge/ghidra/ReaGhidraBridge.java</span>
-            </div>
-
-            <div class="form-grid">
-              <div>
-                <div class="field-group">
-                  <label for="bridge-file-select" class="field-label">Select Real Repository Bridge File</label>
-                  <select id="bridge-file-select" class="select-input">
-                    <option value="bridge/ghidra/ReaGhidraBridge.java">Ghidra Bridge (ReaGhidraBridge.java)</option>
-                    <option value="bridge/hopper_bridge.py">Hopper Disassembler (hopper_bridge.py)</option>
-                    <option value="bridge/native/rea_lldb_tracer.py">LLDB Native Tracer (rea_lldb_tracer.py)</option>
-                    <option value="bridge/android/ReaJadxBridge.java">Android JADX Bridge (ReaJadxBridge.java)</option>
-                    <option value="bridge/mitmproxy/capture.py">MITM Network Capture (capture.py)</option>
-                    <option value="bridge/pwntools/decoder_runtime.py">Pwntools Decoder (decoder_runtime.py)</option>
-                  </select>
+              <div class="form-grid">
+                <div>
+                  <div class="field-group">
+                    <label for="bridge-file-select" class="field-label">Select Real Repository Bridge File</label>
+                    <select id="bridge-file-select" class="select-input">
+                      <option value="bridge/ghidra/ReaGhidraBridge.java">Ghidra Bridge (ReaGhidraBridge.java)</option>
+                      <option value="bridge/hopper_bridge.py">Hopper Disassembler (hopper_bridge.py)</option>
+                      <option value="bridge/native/rea_lldb_tracer.py">LLDB Native Tracer (rea_lldb_tracer.py)</option>
+                      <option value="bridge/android/ReaJadxBridge.java">Android JADX Bridge (ReaJadxBridge.java)</option>
+                      <option value="bridge/mitmproxy/capture.py">MITM Network Capture (capture.py)</option>
+                      <option value="bridge/pwntools/decoder_runtime.py">Pwntools Decoder (decoder_runtime.py)</option>
+                    </select>
+                  </div>
+                  <button type="button" id="btn-load-bridge" class="secondary-btn" style="width: 100%;">
+                    Load Bridge Source From Repo
+                  </button>
                 </div>
-                <button type="button" id="btn-load-bridge" class="secondary-btn" style="width: 100%;">
-                  Load Bridge Source From Repo
-                </button>
-              </div>
 
-              <div>
-                <div class="field-label" style="margin-bottom: 8px;">Verified Local Source Code</div>
-                <pre id="bridge-source-viewer" class="code-viewer">Loading real bridge source from repository...</pre>
+                <div>
+                  <div class="field-label" style="margin-bottom: 8px;">Verified Local Source Code</div>
+                  <pre id="bridge-source-viewer" class="code-viewer">Loading real bridge source from repository...</pre>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- TAB 5: MCP TOOL CATALOG -->
-        <section id="tab-mcp" class="tab-pane hidden">
-          <div class="panel-card">
-            <div class="panel-header">
-              <span class="panel-title">Model Context Protocol (MCP) Tool Schemas</span>
-              <span id="catalog-count" class="status-badge">6 Active Schemas</span>
+          <!-- TAB 5: MCP TOOL CATALOG -->
+          <section id="tab-mcp" class="tab-pane hidden">
+            <div class="panel-card">
+              <div class="panel-header">
+                <span class="panel-title">Model Context Protocol (MCP) Tool Schemas</span>
+                <span id="catalog-count" class="status-badge">6 Active Schemas</span>
+              </div>
+              <div id="mcp-catalog-grid" class="catalog-grid"></div>
             </div>
-            <div id="mcp-catalog-grid" class="catalog-grid"></div>
-          </div>
-        </section>
+          </section>
 
-        <!-- TAB 6: DOCUMENTATION -->
-        <section id="tab-docs" class="tab-pane hidden">
-          <div class="panel-card">
-            <div class="panel-header">
-              <span class="panel-title">REA Architecture &amp; Provider Guide (README.md)</span>
-              <span class="status-badge">LOCAL DOCS</span>
+          <!-- TAB 6: DOCUMENTATION -->
+          <section id="tab-docs" class="tab-pane hidden">
+            <div class="panel-card">
+              <div class="panel-header">
+                <span class="panel-title">REA Architecture &amp; Provider Guide (README.md)</span>
+                <span class="status-badge">FIELD MANUAL</span>
+              </div>
+              <pre id="readme-content" class="code-viewer" style="height: 480px;">Loading repository README.md...</pre>
             </div>
-            <pre id="readme-content" class="code-viewer" style="height: 480px;">Loading repository README.md...</pre>
-          </div>
-        </section>
-      </main>
+          </section>
+        </main>
+      </div>
     </div>
   </div>
 
